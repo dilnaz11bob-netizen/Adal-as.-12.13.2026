@@ -53,9 +53,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 28px 22px 32px;
+      padding: 36px 22px 44px;
       z-index: 1000;
       text-align: center;
     }
@@ -71,13 +69,13 @@
     }
 
     .brand-logo-img {
-      width: 280px;
-      max-width: 82%;
-      max-height: 190px;
+      width: 310px;
+      max-width: 88%;
+      max-height: 240px;
       height: auto;
       object-fit: contain;
       border-radius: 20px;
-      margin: 0 auto 2px;
+      margin: 0 auto 4px;
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.42));
     }
 
@@ -85,50 +83,67 @@
       font-size: 12px;
       letter-spacing: 6px;
       color: var(--accent-gold);
-      margin: 6px 0 12px;
+      margin: 8px 0 14px;
       text-transform: uppercase;
       font-weight: 600;
     }
 
     .btn-start {
-      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 50%, var(--accent-gold) 100%);
-      color: var(--dark-green);
-      border: none;
-      padding: 15px 30px;
-      border-radius: 30px;
-      font-size: 15px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #FFE27A 0%, #F2BE2E 52%, #FFD447 100%);
+      color: #07241A;
+      border: 1px solid rgba(255, 245, 190, 0.85);
+      padding: 16px 32px;
+      border-radius: 32px;
+      font-size: 16px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       cursor: pointer;
       width: 100%;
-      margin-top: 4px;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32);
-      transition: all 0.2s ease;
+      margin-top: 56px;
+      box-shadow: 0 0 24px rgba(255, 212, 71, 0.75),
+                  0 0 48px rgba(242, 190, 46, 0.42),
+                  0 8px 22px rgba(0, 0, 0, 0.35);
+      animation: startGlow 1.9s infinite ease-in-out;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    @keyframes startGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 22px rgba(255, 212, 71, 0.72),
+                    0 0 44px rgba(242, 190, 46, 0.38),
+                    0 8px 20px rgba(0, 0, 0, 0.32);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 0 32px rgba(255, 226, 122, 0.98),
+                    0 0 64px rgba(255, 204, 51, 0.62),
+                    0 10px 26px rgba(0, 0, 0, 0.4);
+      }
     }
 
     .btn-start:active {
       transform: scale(0.98);
     }
 
-    .swipe-hint {
-      margin-top: 10px;
-      font-size: 11px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--accent-gold-light);
-      opacity: 0.8;
+    /* Разделитель между экраном заказа и рекламой */
+    .welcome-dev-divider {
+      width: 72%;
+      height: 1px;
+      margin: 44px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     }
 
-    /* Гармоничная карточка рекламы на первом экране */
+    /* Карточка разработчика с отличным от сайта фоном */
     .welcome-dev-card {
       width: 100%;
-      padding: 18px 18px 16px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(7, 36, 27, 0.78) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
+      margin-top: 26px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, #1B202B 0%, #11141C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
       position: relative;
     }
@@ -148,12 +163,11 @@
 
     .welcome-dev-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       color: #FFFFFF;
-      margin-bottom: 5px;
-      line-height: 1.15;
-      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
     }
 
     .welcome-dev-desc {
@@ -166,17 +180,12 @@
 
     .welcome-dev-phone {
       display: inline-block;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--accent-gold-light);
       text-decoration: none;
       margin-bottom: 12px;
       letter-spacing: 0.6px;
-      transition: opacity 0.2s ease;
-    }
-
-    .welcome-dev-phone:hover {
-      opacity: 0.85;
     }
 
     .dev-links {
@@ -390,6 +399,13 @@
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 4px;
+    }
+
+    .item-keywords {
+      font-size: 12px;
+      color: var(--text-gray);
+      margin-bottom: 8px;
+      line-height: 1.3;
     }
 
     .item-price {
@@ -609,13 +625,14 @@
       <img src="Untitled8_20261213183530.png" alt="Логотип" class="brand-logo-img">
       <div class="brand-subtitle">КАФЕ / КӘФЕСІ</div>
       <button class="btn-start" onclick="enterMenu()">Начать заказ</button>
-      <div class="swipe-hint">↓ Свайпните вниз ↓</div>
     </div>
 
+    <div class="welcome-dev-divider"></div>
+
     <div class="welcome-dev-card">
-      <div class="dev-badge">Создание сайтов</div>
-      <div class="welcome-dev-title">Делаю сайты красиво и гармонично</div>
-      <div class="welcome-dev-desc">Продуманный дизайн, удобное онлайн-меню и быстрый заказ в WhatsApp для вашего бизнеса</div>
+      <div class="dev-badge">Разработка сайтов</div>
+      <div class="welcome-dev-title">Сайты и онлайн-меню под ключ</div>
+      <div class="welcome-dev-desc">Удобные меню для кафе, ресторанов и бизнеса с быстрым заказом в WhatsApp</div>
       <a href="https://wa.me/77770123722" target="_blank" class="welcome-dev-phone">+7 (777) 012-37-22</a>
       <div class="dev-links">
         <a href="https://wa.me/77770123722" target="_blank" class="dev-btn dev-btn-wa">WhatsApp</a>
@@ -643,9 +660,9 @@
     <div class="menu-container" id="menu"></div>
 
     <footer class="dev-footer">
-      <div class="dev-badge">Создание сайтов</div>
-      <div class="dev-title">Делаю сайты красиво и гармонично</div>
-      <div class="dev-desc">Эстетичные сайты и онлайн-меню под ключ с заказом в WhatsApp</div>
+      <div class="dev-badge">Разработка сайтов</div>
+      <div class="dev-title">Сайты и онлайн-меню под ключ</div>
+      <div class="dev-desc">Создаю стильные и удобные веб-решения для вашего бизнеса</div>
       <a href="https://wa.me/77770123722" target="_blank" class="dev-phone">+7 (777) 012-37-22</a>
       <div class="dev-links">
         <a href="https://wa.me/77770123722" target="_blank" class="dev-btn dev-btn-wa">WhatsApp</a>
@@ -726,8 +743,8 @@
       { id: 16, category: "Салаты", name: "Рулет из баклажанов", price: 2500, keywords: ["баклажан", "рулетики", "овощи"] },
       { id: 17, category: "Салаты", name: "Хрустящий баклажан", price: 2200, keywords: ["баклажан", "хрустящий", "овощи"] },
       { id: 18, category: "Салаты", name: "Пекинский", price: 2800, keywords: ["салат", "капуста", "мясо"] },
-      { id: 19, category: "Салаты", name: "Цезарь с курицей", price: 2500, keywords: ["цезарь", "курица", "сыр"] },
-      { id: 20, category: "Салаты", name: "Цезарь с семгой", price: 3000, keywords: ["цезарь", "семга", "рыба"] },
+      { id: 19, category: "Салаты", name: "Цезарь с курицей", price: 2300, keywords: ["цезарь", "курица", "сыр"] },
+      { id: 20, category: "Салаты", name: "Цезарь с семгой", price: 2700, keywords: ["цезарь", "семга", "рыба"] },
       { id: 21, category: "Салаты", name: "Греческий", price: 2000, keywords: ["греческий", "фета", "огурцы"] },
       { id: 22, category: "Салаты", name: "Оливье", price: 1800, keywords: ["оливье", "майонез", "колбаса"] },
       { id: 23, category: "Салаты", name: "Малибу", price: 1800, keywords: ["малибу", "курица", "сыр"] },
@@ -742,15 +759,15 @@
       { id: 30, category: "Первые блюда", name: "Сорпа из баранины", price: 2000, keywords: ["сорпа", "суп", "баранина"] },
       { id: 31, category: "Первые блюда", name: "Сорпа из говядины", price: 2000, keywords: ["сорпа", "суп", "говядина"] },
       { id: 32, category: "Первые блюда", name: "Солянка", price: 2300, keywords: ["солянка", "суп", "колбаса"] },
-      { id: 33, category: "Первые блюда", name: "Чечевичный крем-суп", price: 1800, keywords: ["суп", "крем-суп", "чечевица", "пюре"] },
-      { id: 34, category: "Первые блюда", name: "Сырный крем-суп", price: 2000, keywords: ["суп", "крем-суп", "сыр", "сливки"] },
-      { id: 35, category: "Первые блюда", name: "Грибной крем-суп", price: 2000, keywords: ["суп", "крем-суп", "грибы", "шампиньоны"] },
+      { id: 33, category: "Первые блюда", name: "Чечевичный суп", price: 1800, keywords: ["суп", "чечевица", "пюре"] },
+      { id: 34, category: "Первые блюда", name: "Сырный суп", price: 2000, keywords: ["суп", "сыр", "сливки"] },
+      { id: 35, category: "Первые блюда", name: "Грибной суп", price: 2000, keywords: ["суп", "грибы", "шампиньоны"] },
       { id: 36, category: "Первые блюда", name: "Пельмени", price: 1900, keywords: ["пельмени", "суп", "мясо"] },
       { id: 37, category: "Первые блюда", name: "Окрошка с мясом", price: 2000, keywords: ["окрошка", "кефир", "мясо"] },
       { id: 38, category: "Первые блюда", name: "Лапша по-домашнему", price: 1600, keywords: ["лапша", "суп", "курица"] },
       { id: 39, category: "Первые блюда", name: "Мампар", price: 1900, keywords: ["мампар", "суп", "клецки"] },
-      { id: 40, category: "Первые блюда", name: "Том-ям из курицы", price: 3300, keywords: ["том-ям", "суп", "курица"] },
-      { id: 41, category: "Первые блюда", name: "Том-ям с морепродуктами", price: 3700, keywords: ["том-ям", "креветки", "морепродукты"] },
+      { id: 40, category: "Первые блюда", name: "Том-ям из курицы", price: 3000, keywords: ["том-ям", "суп", "курица"] },
+      { id: 41, category: "Первые блюда", name: "Том-ям из морепродуктов", price: 3500, keywords: ["том-ям", "креветки", "морепродукты"] },
       { id: 42, category: "Первые блюда", name: "Рамен", price: 2000, keywords: ["рамен", "лапша", "яйцо"] },
       { id: 43, category: "Первые блюда", name: "Китайские пельмени", price: 2000, keywords: ["пельмени", "дамплинги"] },
       { id: 44, category: "Первые блюда", name: "Кукси", price: 2500, keywords: ["кукси", "лапша", "холодный суп"] },
@@ -762,10 +779,10 @@
       { id: 48, category: "Вторые блюда", name: "Манты с тыквой (по сезону)", price: 2000, keywords: ["манты", "тыква"] },
       { id: 49, category: "Вторые блюда", name: "Бешпармак", price: 3500, keywords: ["бешпармак", "мясо", "тесто"] },
       { id: 50, category: "Вторые блюда", name: "Фрикасе", price: 2500, keywords: ["фрикасе", "курица", "сливки"] },
-      { id: 51, category: "Вторые блюда", name: "Телятина в сливочном соусе", price: 3000, keywords: ["телятина", "сливки"] },
+      { id: 51, category: "Вторые блюда", name: "Телятина в сливочном соусе", price: 2800, keywords: ["телятина", "сливки"] },
       { id: 52, category: "Вторые блюда", name: "Паста фетучини", price: 2500, keywords: ["паста", "фетучини", "макароны"] },
-      { id: 53, category: "Вторые блюда", name: "Паста с телятиной", price: 2900, keywords: ["паста", "телятина"] },
-      { id: 54, category: "Вторые блюда", name: "Паста с семгой", price: 3200, keywords: ["паста", "семга", "рыба"] },
+      { id: 53, category: "Вторые блюда", name: "Паста с телятиной", price: 2700, keywords: ["паста", "телятина"] },
+      { id: 54, category: "Вторые блюда", name: "Паста с семгой", price: 3000, keywords: ["паста", "семга", "рыба"] },
       { id: 55, category: "Вторые блюда", name: "Куырдак из баранины", price: 3900, keywords: ["куырдак", "баранина", "картошка"] },
       { id: 56, category: "Вторые блюда", name: "Тушеные ребра говяжьи", price: 4000, keywords: ["ребра", "говядина"] },
       { id: 57, category: "Вторые блюда", name: "Запеченые окорочка", price: 2000, keywords: ["окорочка", "курица"] },
@@ -783,7 +800,7 @@
 
       // ШАШЛЫК
       { id: 67, category: "Шашлык", name: "Люля-кебаб", price: 1250, freeContainer: true, keywords: ["люля", "кебаб", "шашлык"] },
-      { id: 68, category: "Шашлык", name: "Из окорочка", price: 1000, freeContainer: true, keywords: ["шашлык", "курица", "окорочок"] },
+      { id: 68, category: "Шашлык", name: "Из окорочка", price: 900, freeContainer: true, keywords: ["шашлык", "курица", "окорочок"] },
       { id: 69, category: "Шашлык", name: "Из утиного филе", price: 1350, freeContainer: true, keywords: ["шашлык", "утка", "филе"] },
       { id: 70, category: "Шашлык", name: "Из крылышек", price: 1300, freeContainer: true, keywords: ["шашлык", "крылышки", "курица"] },
       { id: 71, category: "Шашлык", name: "Из баранины", price: 1900, freeContainer: true, keywords: ["шашлык", "баранина"] },
@@ -804,12 +821,11 @@
       { id: 82, category: "Стейки", name: "Стейк из семги", price: 5500, freeContainer: true, keywords: ["стейк", "семга", "рыба"] },
 
       // БЛЮДА НА КОМПАНИЮ
-      { id: 83, category: "Блюда на компанию", name: "Сет №1 шашлычный", price: 18000, freeContainer: true, keywords: ["сет", "ассорти", "шашлык"] },
-      { id: 182, category: "Блюда на компанию", name: "Сет №2 шашлычный", price: 21000, freeContainer: true, keywords: ["сет", "ассорти", "шашлык"] },
+      { id: 83, category: "Блюда на компанию", name: "Сэт шашлычный", price: 15000, freeContainer: true, keywords: ["сет", "ассорти", "шашлык"] },
       { id: 84, category: "Блюда на компанию", name: "Дапанджи", price: 10000, keywords: ["дапанджи", "курица", "лапша"] },
       { id: 85, category: "Блюда на компанию", name: "Плов (большой)", price: 10000, keywords: ["плов", "рис", "мясо"] },
       { id: 86, category: "Блюда на компанию", name: "Манты (большая порция)", price: 10000, keywords: ["манты", "мясо"] },
-      { id: 87, category: "Блюда на компанию", name: "Куырдак (большой)", price: 18000, keywords: ["куырдак", "баранина"] },
+      { id: 87, category: "Блюда на компанию", name: "Куырдак (большой)", price: 16000, keywords: ["куырдак", "баранина"] },
       { id: 88, category: "Блюда на компанию", name: "Бешпармак (большой)", price: 17000, keywords: ["бешпармак", "конина", "мясо"] },
 
       // КИТАЙСКАЯ КУХНЯ
@@ -821,9 +837,9 @@
       { id: 94, category: "Китайская кухня", name: "Казан кебаб", price: 3800, keywords: ["казан кебаб", "мясо", "картошка"] },
       { id: 95, category: "Китайская кухня", name: "Фри с мясом", price: 2500, keywords: ["фри", "мясо"] },
       { id: 96, category: "Китайская кухня", name: "Мясо по-тайски", price: 2500, keywords: ["мясо", "тайски", "перец"] },
-      { id: 97, category: "Китайская кухня", name: "Фунчоза", price: 2500, keywords: ["фунчоза", "фунчеза", "лапша", "овощи"] },
+      { id: 97, category: "Китайская кухня", name: "Фунчеза", price: 2500, keywords: ["фунчеза", "лапша", "овощи"] },
       { id: 98, category: "Китайская кухня", name: "Картофель по-китайски", price: 2800, keywords: ["картофель", "китайски"] },
-      { id: 99, category: "Китайская кухня", name: "Тебян ян-пай / ребра бараньи, черные грибы, перец, лук", price: 3500, keywords: ["тебян ян-пай", "тебян янпай", "ребра", "баранина"] },
+      { id: 99, category: "Китайская кухня", name: "Тебян янпай / ребра бараньи, черные грибы, перец, лук", price: 3500, keywords: ["тебян янпай", "ребра", "баранина"] },
       { id: 100, category: "Китайская кухня", name: "Ашлян-фу", price: 2500, keywords: ["ашлян-фу", "лапша", "холодный"] },
       { id: 101, category: "Китайская кухня", name: "Лазру", price: 3000, keywords: ["лазру", "мясо", "перец"] },
       { id: 102, category: "Китайская кухня", name: "Бас", price: 5000, keywords: ["бас", "голова", "баранина"] },
@@ -846,30 +862,28 @@
       { id: 117, category: "Лагман", name: "Ганбян Цомян", price: 2500, keywords: ["ганбян", "цомян", "жареный"] },
       { id: 118, category: "Лагман", name: "Лазру (подлив с лапшой)", price: 2500, keywords: ["лазру", "подлив", "лапша"] },
 
-      // ПИЦЦА
-      { id: 119, category: "Пицца", name: "Пицца Маргарита", price: 2000, freeContainer: true, keywords: ["пицца", "маргарита", "сыр"] },
-      { id: 120, category: "Пицца", name: "Пицца Пепперони", price: 2500, freeContainer: true, keywords: ["пицца", "пепперони", "пеперони", "колбаса"] },
-      { id: 121, category: "Пицца", name: "Пицца С курицей и грибами", price: 2800, freeContainer: true, keywords: ["пицца", "курица", "грибы"] },
-      { id: 122, category: "Пицца", name: "Пицца Адал ас", price: 3000, freeContainer: true, keywords: ["пицца", "фирменная", "мясо"] },
-      { id: 123, category: "Пицца", name: "Пицца Болоньеза", price: 3000, freeContainer: true, keywords: ["пицца", "болоньеза", "фарш"] },
-      { id: 124, category: "Пицца", name: "Пицца 4 сезона", price: 3000, freeContainer: true, keywords: ["пицца", "4 сезона", "ассорти"] },
-
-      // ВЫПЕЧКА
-      { id: 125, category: "Выпечка", name: "Хычины с картошкой", price: 2000, freeContainer: true, keywords: ["хычины", "картошка", "лепешка"] },
-      { id: 126, category: "Выпечка", name: "Хычины с сыром", price: 2500, freeContainer: true, keywords: ["хычины", "сыр", "лепешка"] },
-      { id: 127, category: "Выпечка", name: "Хачапури по-мегрельски", price: 3200, keywords: ["хачапури", "сыр", "тесто"] },
-      { id: 128, category: "Выпечка", name: "Сырные палочки", price: 1200, keywords: ["сырные палочки", "сыр"] },
-      { id: 129, category: "Выпечка", name: "Наггетсы", price: 1200, keywords: ["наггетсы", "нагетсы", "курица"] },
-      { id: 130, category: "Выпечка", name: "Бауырсак порция", price: 500, freeContainer: true, keywords: ["бауырсак", "баурсаки", "хлеб"] },
-      { id: 131, category: "Выпечка", name: "Бауырсак со сметаной", price: 700, freeContainer: true, keywords: ["бауырсак", "баурсаки", "сметана"] },
-      { id: 132, category: "Выпечка", name: "Бауырсак кг", price: 2000, freeContainer: true, keywords: ["бауырсак", "баурсаки", "килограмм"] },
-      { id: 133, category: "Выпечка", name: "Хлебная корзина", price: 1000, keywords: ["хлеб", "корзина"] },
-      { id: 134, category: "Выпечка", name: "Ассорти из выпечек", price: 2800, keywords: ["ассорти", "выпечка"] },
-      { id: 135, category: "Выпечка", name: "Чак-чак", price: 800, keywords: ["чак-чак", "чак чак", "сладкое", "мед"] },
-      { id: 136, category: "Выпечка", name: "Наполеон", price: 1000, keywords: ["наполеон", "торт"] },
-      { id: 137, category: "Выпечка", name: "Медовик", price: 1000, keywords: ["медовик", "торт"] },
-      { id: 138, category: "Выпечка", name: "Тары чизкейк", price: 1200, keywords: ["чизкейк", "тары", "десерт"] },
-      { id: 139, category: "Выпечка", name: "Графские развалины", price: 1200, keywords: ["торт", "развалины"] },
+      // ПИЦЦА И ВЫПЕЧКА
+      { id: 119, category: "Пицца и Выпечка", name: "Пицца Маргарита", price: 2000, freeContainer: true, keywords: ["пицца", "маргарита", "сыр"] },
+      { id: 120, category: "Пицца и Выпечка", name: "Пицца Пеперони", price: 2500, freeContainer: true, keywords: ["пицца", "пеперони", "колбаса"] },
+      { id: 121, category: "Пицца и Выпечка", name: "Пицца С курицей и грибами", price: 2800, freeContainer: true, keywords: ["пицца", "курица", "грибы"] },
+      { id: 122, category: "Пицца и Выпечка", name: "Пицца Адал ас", price: 3000, freeContainer: true, keywords: ["пицца", "фирменная", "мясо"] },
+      { id: 123, category: "Пицца и Выпечка", name: "Пицца Болоньеза", price: 3000, freeContainer: true, keywords: ["пицца", "болоньеза", "фарш"] },
+      { id: 124, category: "Пицца и Выпечка", name: "Пицца 4 сезона", price: 3000, freeContainer: true, keywords: ["пицца", "4 сезона", "ассорти"] },
+      { id: 125, category: "Пицца и Выпечка", name: "Хычины с картошкой", price: 2000, freeContainer: true, keywords: ["хычины", "картошка", "лепешка"] },
+      { id: 126, category: "Пицца и Выпечка", name: "Хычины с сыром", price: 2500, freeContainer: true, keywords: ["хычины", "сыр", "лепешка"] },
+      { id: 127, category: "Пицца и Выпечка", name: "Хачапури по-мегрельски", price: 3200, keywords: ["хачапури", "сыр", "тесто"] },
+      { id: 128, category: "Пицца и Выпечка", name: "Сырные палочки", price: 1200, keywords: ["сырные палочки", "сыр"] },
+      { id: 129, category: "Пицца и Выпечка", name: "Нагетсы", price: 1200, keywords: ["нагетсы", "курица"] },
+      { id: 130, category: "Пицца и Выпечка", name: "Баурсак порция", price: 500, freeContainer: true, keywords: ["баурсаки", "хлеб"] },
+      { id: 131, category: "Пицца и Выпечка", name: "Баурсак со сметаной", price: 700, freeContainer: true, keywords: ["баурсаки", "сметана"] },
+      { id: 132, category: "Пицца и Выпечка", name: "Баурсак кг", price: 2000, freeContainer: true, keywords: ["баурсаки", "килограмм"] },
+      { id: 133, category: "Пицца и Выпечка", name: "Хлебная корзина", price: 1000, keywords: ["хлеб", "корзина"] },
+      { id: 134, category: "Пицца и Выпечка", name: "Ассорти из выпечки", price: 2800, keywords: ["ассорти", "выпечка"] },
+      { id: 135, category: "Пицца и Выпечка", name: "Чак чак", price: 800, keywords: ["чак чак", "сладкое", "мед"] },
+      { id: 136, category: "Пицца и Выпечка", name: "Наполеон", price: 1000, keywords: ["наполеон", "торт"] },
+      { id: 137, category: "Пицца и Выпечка", name: "Медовик", price: 1000, keywords: ["медовик", "торт"] },
+      { id: 138, category: "Пицца и Выпечка", name: "Тары чизкейк", price: 1200, keywords: ["чизкейк", "тары", "десерт"] },
+      { id: 139, category: "Пицца и Выпечка", name: "Графские развалины", price: 1200, keywords: ["торт", "развалины"] },
 
       // НАПИТКИ - ЧАЙ
       { id: 140, category: "Напитки", name: "Черный чай (бокал)", price: 200, freeContainer: true, keywords: ["чай", "черный", "бокал"] },
@@ -880,7 +894,6 @@
       { id: 145, category: "Напитки", name: "Чай с молоком (чайник)", price: 600, freeContainer: true, keywords: ["чай", "молоко", "чайник"] },
       { id: 146, category: "Напитки", name: "Чай с лимоном (бокал)", price: 250, freeContainer: true, keywords: ["чай", "лимон", "бокал"] },
       { id: 147, category: "Напитки", name: "Чай с лимоном (чайник)", price: 600, freeContainer: true, keywords: ["чай", "лимон", "чайник"] },
-      { id: 183, category: "Напитки", name: "Чай зеленый листовой (чайник)", price: 1000, freeContainer: true, keywords: ["чай", "зеленый", "листовой", "чайник"] },
       { id: 148, category: "Напитки", name: "Ташкентский чай", price: 1800, freeContainer: true, keywords: ["чай", "ташкентский"] },
       { id: 149, category: "Напитки", name: "Марокканский чай", price: 1800, freeContainer: true, keywords: ["чай", "марокканский"] },
       { id: 150, category: "Напитки", name: "Чай с облепихой", price: 2000, freeContainer: true, keywords: ["чай", "облепиха"] },
